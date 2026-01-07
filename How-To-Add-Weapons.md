@@ -82,7 +82,7 @@ image,i_mtl_sat_icon_weapon_sat_ar_hawk_ao
 
 ## Summary
 
-1. Open [AetheriumWeapons.lua](ui/uieditor/widgets/HUD/Mappings/AetheriumWeapons.lua)
+1. Open AetheriumWeapons.lua
 2. Add weapon entry using the template (without `_zm` suffix)
 3. Add corresponding `image,` line to your zone file
 4. Rebuild your map
