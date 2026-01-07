@@ -1,21 +1,46 @@
-Go into the: ui\uieditor\widgets\HUD\Mappings\AetheriumWeapons.lua
+# Adding New Weapons to AetheriumHUD
 
-The use this template:
+This guide explains how to add custom weapons to the AetheriumHUD system.
 
+## Overview
+
+Adding weapons involves two main steps:
+1. Adding weapon configuration to the Lua file
+2. Loading weapon icons in the zone file
+
+---
+
+## Step 1: Configure Weapon in Lua
+
+### File Location
+Navigate to: `ui\uieditor\widgets\HUD\Mappings\AetheriumWeapons.lua`
+
+### Template Structure
+
+Use this template to add a new weapon:
+
+```lua
 ["WEAPON_CODENAME"] = {
 	ingame_name = "WEAPON_INGAME_NAME",
 	icon = "WEAPON_IMAGE",
 	description = "WEAPON_DESCRIPTION"
 },
+```
 
-WEAPON_CODENAME - This is the codename of the wweapon, this is the same name as the one you load in your maps zone for example pistol_standard_zm 
-Note: DO NOT add the _zm suffix so you would only add pistol_standard
-WEAPON_INGAME_NAME - This is the name of the weapon that shows in game for example: Mr6
-WEAPON_IMAGE - This is the image you want to show in the bottom right load out section of the hud
-WEAPON_DESCRIPTION - This is the description of the weapon
+### Parameter Definitions
 
-Full example:
+| Parameter | Description | Example |
+|-----------|-------------|---------|
+| `WEAPON_CODENAME` | The weapon's codename without the `_zm` suffix. This matches the name used in your map's zone file. | `pistol_standard` |
+| `WEAPON_INGAME_NAME` | The display name shown in-game | `Mr6` |
+| `WEAPON_IMAGE` | The icon image asset name for the HUD loadout section | `t7_icon_weapon_pistol_standard_pu` |
+| `WEAPON_DESCRIPTION` | Brief description of the weapon | `Semi-auto pistol. Strongest damage in class.` |
 
+> **Important:** Do NOT include the `_zm` suffix in `WEAPON_CODENAME`. For example, if your zone file loads `pistol_standard_zm`, use only `pistol_standard`.
+
+### Complete Examples
+
+```lua
 ["pistol_standard"] = {
 	ingame_name = "Mr6",
 	icon = "t7_icon_weapon_pistol_standard_pu",
@@ -26,9 +51,40 @@ Full example:
 	icon = "i_mtl_sat_icon_weapon_sat_ar_hawk_ao",
 	description = "Full-auto assault rifle with balanced stats"
 },
+```
 
-Finally any images you add here need to be loaded in your zone:
-zone_source\zm_your_map.zone 
-or You could add it to the zone_source\aetherium_hud.zpkg to keep it grouped
+---
+
+## Step 2: Load Weapon Icons
+
+### File Location
+Add the weapon icon images to one of the following zone files:
+
+- **Option 1 (Map-specific):** `zone_source\zm_your_map.zone`
+- **Option 2 (Grouped with HUD):** `zone_source\aetherium_hud.zpkg` *(recommended)*
+
+### Syntax
+
+Add one line per weapon icon:
+
+```
+image,WEAPON_IMAGE
+```
+
+### Example
+
+```
 image,t7_icon_weapon_pistol_standard_pu
 image,i_mtl_sat_icon_weapon_sat_ar_hawk_ao
+```
+
+---
+
+## Summary
+
+1. Open [AetheriumWeapons.lua](ui/uieditor/widgets/HUD/Mappings/AetheriumWeapons.lua)
+2. Add weapon entry using the template (without `_zm` suffix)
+3. Add corresponding `image,` line to your zone file
+4. Rebuild your map
+
+Your custom weapon will now appear in the AetheriumHUD!
