@@ -13,7 +13,7 @@ Adding powerups involves two main steps:
 ## Step 1: Configure Powerup in Lua
 
 ### File Location
-Navigate to: `usermaps\zm_weapon_ports\ui\uieditor\widgets\HUD\AetheriumWidgets\AetheriumPowerupsContainer.lua`
+Navigate to: `ui\uieditor\widgets\HUD\AetheriumWidgets\AetheriumPowerupsContainer.lua`
 
 ### Template Structure
 
