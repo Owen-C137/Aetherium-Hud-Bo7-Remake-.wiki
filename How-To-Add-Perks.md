@@ -13,7 +13,7 @@ Adding perks involves two main steps:
 ## Step 1: Configure Perk in Lua
 
 ### File Location
-Navigate to: `usermaps\zm_weapon_ports\ui\uieditor\widgets\HUD\Mappings\AtheriumPerks.lua`
+Navigate to: `ui\uieditor\widgets\HUD\Mappings\AtheriumPerks.lua`
 
 ### Template Structure
 
